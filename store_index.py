@@ -8,11 +8,12 @@ from langchain_pinecone import PineconeVectorStore
 load_dotenv()
 
 
-PINECONE_API_KEY=os.environ.get('PINECONE_API_KEY')
-OPENAI_API_KEY=os.environ.get('OPENAI_API_KEY')
+PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
+OPENAI_API_KEY = os.getenv("GITHUB_TOKEN")
+
 
 os.environ["PINECONE_API_KEY"] = PINECONE_API_KEY
-os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+os.environ["GITHUB_TOKEN"] = OPENAI_API_KEY
 
 
 extracted_data=load_pdf_file(data='data/')
@@ -23,8 +24,6 @@ embeddings = download_hugging_face_embeddings()
 
 pinecone_api_key = PINECONE_API_KEY
 pc = Pinecone(api_key=pinecone_api_key)
-
-
 
 index_name = "medical-chatbot"  # change if desired
 

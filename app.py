@@ -15,11 +15,12 @@ app = Flask(__name__)
 
 load_dotenv()
 
-PINECONE_API_KEY=os.environ.get('PINECONE_API_KEY')
-OPENAI_API_KEY=os.environ.get('OPENAI_API_KEY')
+PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
+OPENAI_API_KEY = os.getenv("GITHUB_TOKEN")
+
 
 os.environ["PINECONE_API_KEY"] = PINECONE_API_KEY
-os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+os.environ["GITHUB_TOKEN"] = OPENAI_API_KEY
 
 
 embeddings = download_hugging_face_embeddings()
@@ -32,11 +33,14 @@ docsearch = PineconeVectorStore.from_existing_index(
 )
 
 
-
-
 retriever = docsearch.as_retriever(search_type="similarity", search_kwargs={"k":3})
 
-chatModel = ChatOpenAI(model="gpt-4o")
+chatModel = ChatOpenAI(
+    model="openai/gpt-4o",
+    api_key=os.getenv("GITHUB_TOKEN"),  # will fetch from env var
+    base_url="https://models.github.ai/inference"
+)
+
 prompt = ChatPromptTemplate.from_messages(
     [
         ("system", system_prompt),
