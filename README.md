@@ -57,10 +57,10 @@ An intelligent medical chatbot powered by RAG (Retrieval-Augmented Generation) t
 
 # Example Questions
 
-"What are the symptoms of diabetes?"
-"How is hypertension treated?"
-"What causes migraine headaches?"
-"Explain the side effects of aspirin"
+* "What are the symptoms of diabetes?"
+* "How is hypertension treated?"
+* "What causes migraine headaches?"
+* "Explain the side effects of aspirin"
 
 
 
